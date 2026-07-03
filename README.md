@@ -85,11 +85,13 @@ cannot complete on its own:
 - **Casks with privileged installers** (`docker-desktop`, `displaylink`, and
   occasionally `visual-studio-code` upgrades) — their install/upgrade runs
   `sudo` (package installers, launchctl cleanup), so they fail in a
-  non-interactive run. Fix by running the bundle once in a normal terminal and
-  entering your password when prompted:
+  truly unattended run. The `homebrew` task sets `raw = true` so your terminal
+  is attached and sudo can prompt — just enter your password when asked (in a
+  session with no terminal, the prompt hangs; Ctrl+C is safe):
 
   ```bash
-  brew bundle --file=Brewfile
+  mise run homebrew
+  # or equivalently: brew bundle --file=Brewfile
   ```
 
 - **DisplayLink Manager** (`cask "displaylink"`) — recommended for use with an

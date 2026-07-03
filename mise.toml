@@ -115,6 +115,9 @@ fi
 
 [tasks.homebrew]
 description = "Install Homebrew if missing, then install all Brewfile packages"
+# Attach the terminal: some casks run privileged installers that prompt for
+# a password via sudo, which hangs without a tty.
+raw = true
 run = """
 if ! command -v brew &>/dev/null && [ ! -x /opt/homebrew/bin/brew ]; then
   echo "Installing Homebrew..."
