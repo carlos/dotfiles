@@ -35,6 +35,9 @@ source <(fzf --zsh)
 # Set up zoxide to move between folders efficiently
 eval "$(zoxide init zsh)"
 
+# Set up XDG config home
+export XDG_CONFIG_HOME="$HOME/.config"
+
 # Set up Powerlevel10k
 source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
 
@@ -66,12 +69,10 @@ else
   export EDITOR='nvim'
 fi
 
-# ASDF (version manager)
-export ASDF_DATA_DIR=/Users/carlos/.asdf
-export PATH="$ASDF_DATA_DIR/shims:$PATH"
-
-# Java
-source ~/.asdf/plugins/java/set-java-home.zsh
+# Mise (version manager) — also sets JAVA_HOME for the active java
+eval "$(~/.local/bin/mise activate zsh)"
+# Mise command/option completions (needs the `usage` brew formula)
+eval "$(~/.local/bin/mise completion zsh)"
 
 # Babashka Tasks
 _bb_tasks() {
@@ -92,4 +93,14 @@ source ~/.zsh-autoenv/autoenv.zsh
 export SSH_AUTH_SOCK=~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
 
 # Custom scripts
-export PATH=$PATH:~/bin:~/Projects/Personal/scripts
+export PATH=$PATH:~/.local/bin:~/Projects/Personal/scripts
+
+# bun completions
+[ -s "/Users/carlos/.bun/_bun" ] && source "/Users/carlos/.bun/_bun"
+
+# try
+eval "$(try init ~/src/tries)"
+
+
+# opencode
+export PATH=/Users/carlos/.opencode/bin:$PATH

@@ -1,7 +1,7 @@
 [user]
-  name = {{ .git.name }}
-  email = {{ .git.email }}
-  signingkey = {{ .git.signingkey }}
+  name = Carlos Latugaye
+  email = carlos@code54.com
+  signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPqwClkn7z9Uig3PEEcRz763wesvYn4Ac4S5HINTHJfg
 
 [core]
   excludesfile = ~/.gitignore_global
@@ -37,11 +37,9 @@
 [gpg]
   format = ssh
 
-{{ if eq .chezmoi.os "darwin" -}}
 [gpg "ssh"]
   program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
 
-{{ end -}}
-
 [commit]
   gpgsign = true
+

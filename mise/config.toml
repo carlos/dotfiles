@@ -1,0 +1,13 @@
+# Global mise configuration — symlinked to ~/.config/mise/config.toml by
+# `mise bootstrap` (see [dotfiles] in the repo-root mise.toml).
+
+[tools]
+java = "temurin-25" # current LTS line
+node = "lts"
+python = "3.14"
+
+[settings]
+# Required for `mise bootstrap`
+experimental = true
+# Respect project version files like .nvmrc / .java-version / .python-version
+idiomatic_version_file_enable_tools = ["java", "node", "python"]

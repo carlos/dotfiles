@@ -1,0 +1,135 @@
+# Bootstrap configuration for this machine.
+# Run from the repo root:  mise bootstrap --dry-run   (preview)
+#                          mise bootstrap --yes       (apply)
+# Docs: https://mise.jdx.dev/bootstrap.html
+
+# Sections appear in bootstrap execution order:
+# repos → dotfiles → macos defaults → tasks (bootstrap task runs last)
+# Sibling [bootstrap.*] tables are intentionally split by [dotfiles] to
+# preserve that reading order; silence Tombi's rearrange-me warning.
+# tombi: lint.rules.tables-out-of-order.disabled = true
+
+# ─── External repos ──────────────────────────────────────────────────────────
+
+[bootstrap.repos]
+"~/.zsh-autoenv" = { url = "https://github.com/Tarrasch/zsh-autoenv", ref = "master" }
+
+# ─── Dotfiles (symlinked into $HOME; replaces GNU Stow) ─────────────────────
+
+[dotfiles]
+"~/.config/1Password/ssh/agent.toml" = "1password/.config/1Password/ssh/agent.toml"
+"~/.config/kitty" = "kitty/.config/kitty"
+"~/.config/zed/settings.json" = "zed/.config/zed/settings.json"
+"~/.gitconfig" = "git/.gitconfig"
+"~/.gitignore_global" = "git/.gitignore_global"
+"~/.p10k.zsh" = "p10k/.p10k.zsh"
+"~/.zprofile" = "zsh/.zprofile"
+"~/.zshrc" = "zsh/.zshrc"
+"~/Library/Application Support/Rectangle/RectangleConfig.json" = "rectangle/Library/Application Support/Rectangle/RectangleConfig.json"
+# Global mise config (tools) lives in this repo too
+"~/.config/mise/config.toml" = "mise/config.toml"
+
+# ─── macOS defaults (declarative `defaults write`) ───────────────────────────
+# Reference: https://macos-defaults.com/
+# Non-declarative entries (-currentHost, -dict-add, $HOME paths) live in
+# tasks/macos-extras.sh.
+
+[bootstrap.macos.defaults.NSGlobalDomain]
+# Disable auto-capitalization/dashes/periods/quotes/autocorrect (annoying for code)
+NSAutomaticCapitalizationEnabled = false
+NSAutomaticDashSubstitutionEnabled = false
+NSAutomaticPeriodSubstitutionEnabled = false
+NSAutomaticQuoteSubstitutionEnabled = false
+NSAutomaticSpellingCorrectionEnabled = false
+# Expand save/print panels by default
+NSNavPanelExpandedStateForSaveMode = true
+NSNavPanelExpandedStateForSaveMode2 = true
+PMPrintingExpandedStateForPrint = true
+PMPrintingExpandedStateForPrint2 = true
+
+[bootstrap.macos.defaults."com.apple.appstore"]
+WebKitDeveloperExtras = true
+
+[bootstrap.macos.defaults."com.apple.commerce"]
+AutoUpdate = true
+AutoUpdateRestartRequired = true
+
+[bootstrap.macos.defaults."com.apple.dashboard"]
+mcx-disabled = true
+
+[bootstrap.macos.defaults."com.apple.dock"]
+dashboard-in-overlay = true
+enable-spring-load-actions-on-all-items = true
+expose-animation-duration = 0.1
+expose-group-by-app = false
+launchanim = false
+magnification = false
+mineffect = "scale"
+mru-spaces = false
+show-process-indicators = true
+show-recents = false
+tilesize = 42
+
+[bootstrap.macos.defaults."com.apple.finder"]
+# List view, status/path bars, POSIX path title, folders first, search current dir
+_FXShowPosixPathInTitle = true
+_FXSortFoldersFirst = true
+FXDefaultSearchScope = "SCcf"
+FXPreferredViewStyle = "Nlsv"
+ShowPathbar = true
+ShowStatusBar = true
+
+[bootstrap.macos.defaults."com.apple.screencapture"]
+# Screenshots: no window shadow (save location needs $HOME expansion → macos-extras.sh)
+disable-shadow = true
+
+[bootstrap.macos.defaults."com.apple.SoftwareUpdate"]
+AutomaticCheckEnabled = true
+AutomaticDownload = 1
+ConfigDataInstall = 1
+CriticalUpdateInstall = 1
+ScheduleFrequency = 1
+
+[bootstrap.macos.defaults."com.apple.TextEdit"]
+# Plain text + UTF-8 by default
+PlainTextEncoding = 4
+PlainTextEncodingForWrite = 4
+RichText = 0
+
+[bootstrap.macos.defaults."com.knollsoft.Rectangle"]
+gapSize = 10
+launchOnLogin = 1
+
+# ─── Tasks ────────────────────────────────────────────────────────────────────
+
+[tasks.xcode]
+description = "Install Xcode Command Line Tools if missing"
+run = """
+if ! xcode-select -p &>/dev/null; then
+  echo "Installing Command Line Tools (CLT) for Xcode..."
+  xcode-select --install
+else
+  echo "Xcode Command Line Tools already installed."
+fi
+"""
+
+[tasks.homebrew]
+description = "Install Homebrew if missing, then install all Brewfile packages"
+run = """
+if ! command -v brew &>/dev/null && [ ! -x /opt/homebrew/bin/brew ]; then
+  echo "Installing Homebrew..."
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+eval "$(/opt/homebrew/bin/brew shellenv)"
+echo "Installing Homebrew packages..."
+brew bundle --file={{config_root}}/Brewfile
+"""
+
+[tasks.macos-extras]
+description = "macOS defaults that don't fit the declarative [bootstrap.macos.defaults] form"
+file = "tasks/macos-extras.sh"
+
+[tasks.bootstrap]
+description = "Machine setup steps beyond the declarative sections (idempotent)"
+depends = ["xcode", "homebrew", "macos-extras"]
+run = "echo 'Bootstrap complete. Some macOS defaults require logout/restart to take effect.'"

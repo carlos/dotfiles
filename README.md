@@ -1,60 +1,104 @@
 # dotfiles
 
-Dotfiles for configuring macOS using [chezmoi](https://www.chezmoi.io/).
+Dotfiles and full machine bootstrap for macOS, managed with [mise](https://mise.jdx.dev/) ([bootstrap](https://mise.jdx.dev/bootstrap.html)).
 
+One tool handles everything declaratively from [mise.toml](mise.toml):
+
+- `[dotfiles]` — symlinks configs from this repo into `$HOME`
+- `[bootstrap.repos]` — clones external repos (zsh-autoenv)
+- `[bootstrap.macos.defaults]` — writes macOS system/app defaults
+- `[tools]` (in [mise/config.toml](mise/config.toml), symlinked to `~/.config/mise/config.toml`) — dev runtimes (java, node, python)
+- `[tasks]` — Xcode CLT, Homebrew + `Brewfile`, and the few non-declarative defaults
 
 ## Installation
 
-```bash
-sh -c "$(curl -fsLS get.chezmoi.io) -- init --apply $GITHUB_USERNAME"
-```
-
-This will install the `chezmoi` binary on `~/bin`, download the `dotfiles` repository for the provided GitHub user, and apply the configurations defined on it.
-
-A local copy of the `dotfiles` repository will be created on `~/.local/share/chezmoi`.
-
-### Upgrade chezmoi version
-
-To upgrade `chezmoi` version, run the following command:
+On a fresh machine:
 
 ```bash
-chezmoi upgrade
+# 1. Install mise (installs to ~/.local/bin/mise)
+curl https://mise.run | sh
+
+# 2. Clone this repository
+mkdir -p ~/Projects/Personal && cd ~/Projects/Personal
+git clone https://github.com/carlos/dotfiles && cd dotfiles
+
+# 3. Trust the config and bootstrap everything
+~/.local/bin/mise trust
+~/.local/bin/mise bootstrap --yes
 ```
+
+Re-running is safe — every step converges (anything already in its desired state is skipped). Useful variations:
+
+```bash
+mise bootstrap --dry-run          # preview without changing anything
+mise bootstrap --only dotfiles    # just re-link dotfiles
+mise bootstrap --skip macos       # skip macOS defaults
+mise bootstrap dotfiles status    # show link state of every managed dotfile
+```
+
+## Managed dotfiles
+
+| Target in `$HOME`                                             | Source in repo               |
+|---------------------------------------------------------------|------------------------------|
+| `.zshrc`, `.zprofile`                                          | `zsh/`                       |
+| `.gitconfig`, `.gitignore_global`                              | `git/`                       |
+| `.p10k.zsh`                                                    | `p10k/`                      |
+| `.config/kitty/`                                               | `kitty/`                     |
+| `.config/zed/settings.json`                                    | `zed/`                       |
+| `.config/1Password/ssh/agent.toml`                             | `1password/`                 |
+| `Library/Application Support/Rectangle/RectangleConfig.json`   | `rectangle/`                 |
+| `.config/mise/config.toml`                                     | `mise/config.toml`           |
 
 ## Software
 
-The `darwin/Brewfile` contains the list of all of the software and applications I have installed on my Mac, including Homebrew formulae, Homebrew casks, fonts, Mac App Store applications, and Visual Studio Code plugins.
+The `Brewfile` contains the list of all of the software and applications I have installed on my Mac, including Homebrew formulae, Homebrew casks, fonts, Mac App Store applications, and Visual Studio Code plugins. `mise bootstrap` installs them via the `homebrew` task; to run just that step:
 
-The `chezmoi apply` command ensures that these applications get installed.
+```bash
+mise run homebrew
+```
 
-To export the current set of applications and packages run `brew bundle dump -f --all --describe`. This command will regenerate the Brewfile and include the brief description of each package.
+To export the current set of applications and packages run `brew bundle dump -f --file=Brewfile `. This command will regenerate the Brewfile and include the brief description of each package.
+
+> **Why not `[bootstrap.packages]`?** Mise bootstrap has its own declarative
+> package section, but I'm not using it (at least for now): it has no support
+> for Visual Studio Code extensions, and its export command
+> (`mise bootstrap packages prune --manager brew`) only covers Homebrew
+> formulae — not casks, Mac App Store apps, or VS Code extensions. The
+> Brewfile handles all four, so it stays the single source of truth and the
+> `homebrew` task installs from it.
+
+Dev runtimes are pinned in [mise/config.toml](mise/config.toml) (java temurin LTS, node LTS, latest python 3). Project-local version files (`.nvmrc`, `.java-version`, `.python-version`) are respected.
 
 ### Coding Fonts
 
 * [FiraCode](https://github.com/tonsky/FiraCode)
 * [IBM Plex Mono](https://www.ibm.com/plex/)
 * [Iosevka](https://github.com/be5invis/Iosevka)
+* [JetBrains Mono](https://www.jetbrains.com/lp/mono/)
 * [M Plus 1 Code](https://mplusfonts.github.io)
 
-### Rectangle configuration
+## Manual setup
 
-1. Open [Rectangle](https://github.com/rxhanson/Rectangle)
-2. Go to *Preferences...*, *Settings*
-3. Click *Import*
-4. Select `~/.local/share/chezmoi/darwin/RectangleConfig.json`
-5. Click *Open*
+`mise bootstrap` runs unattended, but a few Brewfile entries have steps it
+cannot complete on its own:
 
+- **Casks with privileged installers** (`docker-desktop`, `displaylink`, and
+  occasionally `visual-studio-code` upgrades) — their install/upgrade runs
+  `sudo` (package installers, launchctl cleanup), so they fail in a
+  non-interactive run. Fix by running the bundle once in a normal terminal and
+  entering your password when prompted:
 
-## Inspiration
+  ```bash
+  brew bundle --file=Brewfile
+  ```
 
-The following repositories served as inspiration for this repository:
+- **DisplayLink Manager** (`cask "displaylink"`) — recommended for use with an
+  external monitor. After the cask installs, launch the app once and grant the
+  screen recording permission it requests; DisplayLink docks can't drive a
+  display without it.
 
-- [ferdinand-beyer/dotfiles](https://github.com/ferdinand-beyer/dotfiles)
-- [jacobwgillespie/dotfiles](https://github.com/jacobwgillespie/dotfiles)
-- [mathiasbynes/dotfiles](https://github.com/mathiasbynens/dotfiles)
-- [ryanb/dotfiles](https://github.com/ryanb/dotfiles)
-- Bozhidar Batsov: [Back to the Basics: Zsh without Oh My Zsh](https://batsov.com/articles/2025/03/01/back-to-the-basics-zsh-without-oh-my-zsh/)
-
+- **Mac App Store apps** (`mas` entries) — require being signed in to the App
+  Store app on a fresh machine before `mas` can install anything.
 
 ## License
 
