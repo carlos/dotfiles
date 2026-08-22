@@ -69,11 +69,6 @@ else
   export EDITOR='nvim'
 fi
 
-# Mise (version manager) — also sets JAVA_HOME for the active java
-eval "$(~/.local/bin/mise activate zsh)"
-# Mise command/option completions (needs the `usage` brew formula)
-eval "$(~/.local/bin/mise completion zsh)"
-
 # Babashka Tasks
 _bb_tasks() {
     local matches=(`bb tasks |tail -n +3 |cut -f1 -d ' '`)
@@ -95,12 +90,16 @@ export SSH_AUTH_SOCK=~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agen
 # Custom scripts
 export PATH=$PATH:~/.local/bin:~/Projects/Personal/scripts
 
+# opencode
+export PATH=/Users/carlos/.opencode/bin:$PATH
+
 # bun completions
 [ -s "/Users/carlos/.bun/_bun" ] && source "/Users/carlos/.bun/_bun"
 
 # try
 eval "$(try init ~/src/tries)"
 
-
-# opencode
-export PATH=/Users/carlos/.opencode/bin:$PATH
+# Mise (version manager) — also sets JAVA_HOME for the active java
+eval "$(~/.local/bin/mise activate zsh)"
+# Mise command/option completions (needs the `usage` brew formula)
+eval "$(~/.local/bin/mise completion zsh)"
