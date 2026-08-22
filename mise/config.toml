@@ -4,6 +4,7 @@
 [tools]
 java = "temurin-25" # current LTS line
 node = "lts"
+"npm:@fission-ai/openspec" = "latest"
 python = "3.14"
 
 [settings]
