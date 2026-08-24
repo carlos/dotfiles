@@ -12,3 +12,5 @@ python = "3.14"
 experimental = true
 # Respect project version files like .nvmrc / .java-version / .python-version
 idiomatic_version_file_enable_tools = ["java", "node", "python"]
+# Self-update mise in the background (installed via the curl installer, not brew)
+auto_update = true
