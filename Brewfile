@@ -107,6 +107,8 @@ brew "sops"
 brew "temporal"
 # Terraform version manager inspired by rbenv
 brew "tfenv"
+# Terminal multiplexer
+brew "tmux"
 # CLI tool that moves files or folder to the trash
 brew "trash", link: true
 # Display directories as trees (with optional color/HTML output)

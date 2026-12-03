@@ -19,6 +19,7 @@
 [dotfiles]
 "~/.config/1Password/ssh/agent.toml" = "1password/.config/1Password/ssh/agent.toml"
 "~/.config/kitty" = "kitty/.config/kitty"
+"~/.config/tmux/tmux.conf" = "tmux/.config/tmux/tmux.conf"
 "~/.config/zed/settings.json" = "zed/.config/zed/settings.json"
 "~/.gitconfig" = "git/.gitconfig"
 "~/.gitignore_global" = "git/.gitignore_global"

@@ -17,7 +17,7 @@ Everything is declared in two TOML files:
 
 `tasks/macos-extras.sh` exists because some defaults can't be expressed declaratively: `-currentHost` writes, `-dict-add` entries, and values needing `$HOME` expansion (screenshot location). Add new odd-shaped defaults there; plain key/values go in `[bootstrap.macos.defaults]`.
 
-The config dirs (`zsh/`, `git/`, `kitty/`, `zed/`, `p10k/`, `1password/`, `rectangle/`) keep the Stow-era layout: each mirrors the path under `$HOME`. HOME files are symlinks into this repo, so **editing a repo file edits the live config immediately**.
+The config dirs (`zsh/`, `git/`, `kitty/`, `tmux/`, `zed/`, `p10k/`, `1password/`, `rectangle/`) keep the Stow-era layout: each mirrors the path under `$HOME`. HOME files are symlinks into this repo, so **editing a repo file edits the live config immediately**.
 
 ## Common commands
 
