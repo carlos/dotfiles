@@ -2,6 +2,7 @@
 # `mise bootstrap` (see [dotfiles] in the repo-root mise.toml).
 
 [tools]
+bun = "1.4.0"
 java = "temurin-25" # current LTS line
 node = "lts"
 "npm:@fission-ai/openspec" = "latest"
