@@ -12,12 +12,12 @@ Everything is declared in two TOML files:
   - `[dotfiles]` — `"~/target" = "repo-relative-source"` symlink mappings (replaces Stow). Sources resolve relative to the repo root.
   - `[bootstrap.repos]` — external clones (zsh-autoenv → `~/.zsh-autoenv`).
   - `[bootstrap.macos.defaults]` — declarative `defaults write` entries, one table per domain.
-  - `[tasks]` — `xcode` (CLT), `homebrew` (installs brew if missing + `brew bundle` on the root `Brewfile`), `macos-extras` (runs `tasks/macos-extras.sh`), and `bootstrap` (depends on all three; runs as bootstrap step 10).
+  - `[tasks]` — `xcode` (CLT), `homebrew` (installs brew if missing + `brew bundle` on the root `Brewfile`), `macos-extras` (runs `tasks/macos-extras.sh`), `fonts` (runs `tasks/fonts.sh`: fonts with no Homebrew cask, currently OpenMono and OpenMono Nerd), `rex` (runs `tasks/rex.sh`: Rex theme/font live in app preferences, not `init.lua`; custom themes come from `rex/themes.json`), and `bootstrap` (depends on all of them; runs as bootstrap step 10).
 - **`mise/config.toml`** — the *global* mise config, symlinked to `~/.config/mise/config.toml` by the `[dotfiles]` section. Holds `[tools]` (java temurin LTS, node lts, python 3.x) and `[settings]`. Tools here are machine-global; do not put them in the repo-root `mise.toml` (that would scope them to this project only).
 
 `tasks/macos-extras.sh` exists because some defaults can't be expressed declaratively: `-currentHost` writes, `-dict-add` entries, and values needing `$HOME` expansion (screenshot location). Add new odd-shaped defaults there; plain key/values go in `[bootstrap.macos.defaults]`.
 
-The config dirs (`zsh/`, `git/`, `ghostty/`, `kitty/`, `tmux/`, `zed/`, `p10k/`, `1password/`, `rectangle/`) keep the Stow-era layout: each mirrors the path under `$HOME`. HOME files are symlinks into this repo, so **editing a repo file edits the live config immediately**.
+The config dirs (`zsh/`, `git/`, `ghostty/`, `kitty/`, `rex/`, `tmux/`, `zed/`, `p10k/`, `1password/`, `rectangle/`) keep the Stow-era layout: each mirrors the path under `$HOME`. HOME files are symlinks into this repo, so **editing a repo file edits the live config immediately**.
 
 ## Common commands
 

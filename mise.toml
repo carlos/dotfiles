@@ -21,6 +21,7 @@
 "~/.config/kitty" = "kitty/.config/kitty"
 "~/.config/ghostty/config" = "ghostty/.config/ghostty/config"
 "~/.config/tmux/tmux.conf" = "tmux/.config/tmux/tmux.conf"
+"~/.config/rex/init.lua" = "rex/.config/rex/init.lua"
 "~/.config/zed/settings.json" = "zed/.config/zed/settings.json"
 "~/.gitconfig" = "git/.gitconfig"
 "~/.gitignore_global" = "git/.gitignore_global"
@@ -134,7 +135,16 @@ brew bundle --file={{config_root}}/Brewfile
 description = "macOS defaults that don't fit the declarative [bootstrap.macos.defaults] form"
 file = "tasks/macos-extras.sh"
 
+[tasks.fonts]
+description = "Install fonts that have no Homebrew cask (OpenMono, OpenMono Nerd)"
+file = "tasks/fonts.sh"
+
+[tasks.rex]
+description = "Rex theme and font (app preferences, not init.lua)"
+depends = ["fonts"]
+file = "tasks/rex.sh"
+
 [tasks.bootstrap]
 description = "Machine setup steps beyond the declarative sections (idempotent)"
-depends = ["xcode", "homebrew", "macos-extras"]
+depends = ["xcode", "homebrew", "macos-extras", "fonts", "rex"]
 run = "echo 'Bootstrap complete. Some macOS defaults require logout/restart to take effect.'"
