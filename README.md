@@ -75,7 +75,7 @@ Dev runtimes are pinned in [mise/config.toml](mise/config.toml) (java temurin LT
 * [IBM Plex Mono](https://www.ibm.com/plex/)
 * [Iosevka](https://github.com/be5invis/Iosevka)
 * [JetBrains Mono](https://www.jetbrains.com/lp/mono/)
-* [M Plus 1 Code](https://mplusfonts.github.io)
+* [M+ Nerd Font](https://www.nerdfonts.com/font-downloads) (M+CodeLat50 Nerd Font Mono, used by kitty and Ghostty)
 
 ## Manual setup
 

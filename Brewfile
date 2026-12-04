@@ -161,10 +161,7 @@ cask "font-fira-code"
 cask "font-ibm-plex-mono"
 cask "font-iosevka"
 cask "font-jetbrains-mono-nerd-font"
-cask "font-m-plus-1"
-cask "font-m-plus-1-code"
-cask "font-m-plus-2"
-cask "font-m-plus-code-latin"
+cask "font-m+-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Desktop client for GitHub repositories
